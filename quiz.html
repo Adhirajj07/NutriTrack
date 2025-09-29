@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Quiz - NutriTrack</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <h1>NutriTrack</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="btn btn-secondary">Home</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="quiz-main">
+        <div class="quiz-header">
+            <h1>Nutrition Challenges</h1>
+            <p>Choose a category and try a challenge. "All" shows 20 random items from all categories.</p>
+            <div class="controls-row">
+                <label for="category-select">Category:</label>
+                <select id="category-select">
+                    <option value="all">All</option>
+                    <option value="fruits">Fruits</option>
+                    <option value="vegetables">Vegetables</option>
+                    <option value="grains">Grains</option>
+                    <option value="dairy">Dairy Products</option>
+                </select>
+            </div>
+            <div class="controls-row">
+                <button id="start-1000-btn" class="btn btn-primary">Start 1000 cal / 5 picks</button>
+                <button id="start-highest-btn" class="btn btn-outline">Start Highest-Calorie</button>
+                <button id="retry-1000-btn" class="btn btn-secondary" style="display:none;">Retry</button>
+                <button id="try-again-btn" class="btn" style="display:none;">Try Again (Shuffle Highest)</button>
+            </div>
+            <div id="game-message" class="game-message" style="display:none;"></div>
+        </div>
+
+        <!-- Optional stats area can be repurposed later if needed -->
+
+        <div id="loading-message" class="loading-message">
+            Loading food database...
+        </div>
+
+        <div id="quiz-container" class="quiz-container" style="display: none;">
+            <div id="foods-grid" class="foods-grid">
+                <!-- Food cards will be dynamically inserte
+                 d here -->
+            </div>
+        </div>
+
+        <div class="quiz-footer">
+            <div class="completion-message" id="completion-message" style="display: none;">
+                <h2>🎉 Congratulations!</h2>
+                <p>You've explored all 20 foods in our database. Great job on learning about nutrition!</p>
+                <button class="btn btn-primary" onclick="resetQuiz()">Start Over</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
